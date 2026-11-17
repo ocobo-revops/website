@@ -50,6 +50,7 @@ export const LOCALIZED_PAGES: readonly LocalizedPage[] = [
   { path: '/technology', flag: 'technology' },
   { path: '/about-us' },
   { path: '/jobs', flag: 'jobs', lists: 'jobs' },
+  { path: '/roi', flag: 'roi' },
   { path: '/contact' },
   // Legal pages have no English text: `/en/legal/*` serves the French one.
   { path: '/legal/confidentialite', only: ['fr'] },
