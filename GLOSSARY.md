@@ -5,7 +5,7 @@ The Ocobo marketing site and the organisation of agents that maintains it on beh
 ## Agents factory
 
 **Agents factory**:
-The organisation of agents embedded in the repo that turns an Intent into a pull request ready for human validation.
+The organisation of agents that turns an Intent into a pull request ready for human validation, in each repo that adopts it.
 _Avoid_: agent org, AI team, pipeline
 
 **Intent**:
