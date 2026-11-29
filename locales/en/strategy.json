@@ -11,9 +11,7 @@
   "needs.0.title": "CEO",
   "needs.0.items": [
     "Lack of business visibility",
-    "Difficulty deploying the high-level vision",
-    ["Difficulty deploying the high-level vision"],
-    ["Difficulty deploying the high-level vision"]
+    "Difficulty deploying the high-level vision"
   ],
   "needs.1.title": "Directors / Managers",
   "needs.1.items": [
