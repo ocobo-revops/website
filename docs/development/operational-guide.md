@@ -64,8 +64,8 @@ AGO_BASEPATH="https://your-ago-instance.com"
 #### Feature flags (optional)
 ```bash
 # Pages to disable, comma-separated. Unset: the default list in
-# app/modules/feature-flags.ts (news, tools, roi). Empty: all pages on,
-# except the pages awaiting Ocobo's copy sign-off (roi) in production.
+# app/modules/feature-flags.ts (news, tools). Empty: all pages on,
+# except the pages awaiting Ocobo's copy sign-off in production.
 DISABLED_PAGES="news,tools"
 ```
 

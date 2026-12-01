@@ -36,40 +36,25 @@ describe('feature-flags', () => {
     });
   });
 
-  describe('pages awaiting copy sign-off (roi)', () => {
-    it('keeps roi disabled in production whatever the env var says', () => {
+  describe('roi page (launched)', () => {
+    it('is enabled in production with the production env var', () => {
       vi.stubEnv('NODE_ENV', 'production');
       vi.stubEnv('VERCEL_ENV', 'production');
       process.env.DISABLED_PAGES = 'news,tools';
-      expect(isPageEnabled('roi')).toBe(false);
-      process.env.DISABLED_PAGES = '';
-      expect(isPageEnabled('roi')).toBe(false);
-    });
-
-    it('keeps roi disabled on a production build outside Vercel', () => {
-      vi.stubEnv('NODE_ENV', 'production');
-      vi.stubEnv('VERCEL_ENV', undefined);
-      process.env.DISABLED_PAGES = '';
-      expect(isPageEnabled('roi')).toBe(false);
-    });
-
-    it('lets the env var enable roi on a Vercel preview', () => {
-      vi.stubEnv('NODE_ENV', 'production');
-      vi.stubEnv('VERCEL_ENV', 'preview');
-      process.env.DISABLED_PAGES = 'news,tools';
       expect(isPageEnabled('roi')).toBe(true);
     });
 
-    it('lets the env var enable roi in local development', () => {
-      vi.stubEnv('NODE_ENV', 'development');
-      process.env.DISABLED_PAGES = 'news,tools';
-      expect(isPageEnabled('roi')).toBe(true);
-    });
-
-    it('keeps roi disabled by default on a preview', () => {
+    it('is enabled by default', () => {
       vi.stubEnv('NODE_ENV', 'production');
-      vi.stubEnv('VERCEL_ENV', 'preview');
+      vi.stubEnv('VERCEL_ENV', 'production');
       delete process.env.DISABLED_PAGES;
+      expect(isPageEnabled('roi')).toBe(true);
+    });
+
+    it('can still be turned off through the env var', () => {
+      vi.stubEnv('NODE_ENV', 'production');
+      vi.stubEnv('VERCEL_ENV', 'production');
+      process.env.DISABLED_PAGES = 'news,tools,roi';
       expect(isPageEnabled('roi')).toBe(false);
     });
   });

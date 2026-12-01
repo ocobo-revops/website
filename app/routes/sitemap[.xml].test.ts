@@ -9,7 +9,7 @@
  *  5. Loader degrades gracefully when any content fetcher fails.
  *  6. All fetchers fire in parallel (no sequential awaiting).
  *  7. Challenge routes are listed in both languages.
- *  8. The ROI page is listed in both languages only while its flag is on.
+ *  8. The ROI page is listed in both languages unless its flag turns it off.
  *
  * Uses the `invokeLoader` harness (`app/test/loader-harness.ts`).
  */
@@ -482,14 +482,14 @@ describe('sitemap loader', () => {
       expect(body).not.toContain('/roi</loc>');
     });
 
-    it('omits the ROI page in production until its copy is signed off', async () => {
+    it('lists the ROI page in production', async () => {
       vi.stubEnv('NODE_ENV', 'production');
       vi.stubEnv('VERCEL_ENV', 'production');
       vi.stubEnv('DISABLED_PAGES', 'news,tools');
 
       const body = await sitemapBody();
 
-      expect(body).not.toContain('/roi</loc>');
+      expect(body).toContain('<loc>https://www.ocobo.co/fr/roi</loc>');
     });
 
     it('lists the ROI page in both languages once its flag is on', async () => {

@@ -253,7 +253,7 @@ describe('useMenuItems', () => {
       vi.unstubAllEnvs();
     });
 
-    it('hides the ROI calculator in production until its copy is signed off (#248)', () => {
+    it('lists the ROI calculator in production', () => {
       vi.stubEnv('NODE_ENV', 'production');
       vi.stubEnv('VERCEL_ENV', 'production');
       process.env.DISABLED_PAGES = 'news,tools';
@@ -264,7 +264,7 @@ describe('useMenuItems', () => {
 
       expect(
         resources?.dropdown?.find((item) => item.key === 'roi')?.shouldHide,
-      ).toBe(true);
+      ).toBe(false);
     });
   });
 

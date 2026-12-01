@@ -24,11 +24,8 @@ const VALID_SLUGS: Set<string> = new Set<PageSlug>([
   'roi',
 ]);
 
-/**
- * P2+ pages disabled by default until launched. `roi` also waits for Ocobo's
- * sign-off on its assumptions copy (#248).
- */
-export const DISABLED_PAGES_DEFAULT: PageSlug[] = ['news', 'tools', 'roi'];
+/** P2+ pages disabled by default until launched. */
+export const DISABLED_PAGES_DEFAULT: PageSlug[] = ['news', 'tools'];
 
 /**
  * Built pages waiting for Ocobo's sign-off on their copy. Production keeps
@@ -36,7 +33,7 @@ export const DISABLED_PAGES_DEFAULT: PageSlug[] = ['news', 'tools', 'roi'];
  * default list. Vercel previews and local development follow DISABLED_PAGES,
  * so the copy can be reviewed there. Remove a slug once Ocobo approves it.
  */
-const AWAITING_SIGN_OFF_PAGES: PageSlug[] = ['roi'];
+const AWAITING_SIGN_OFF_PAGES: PageSlug[] = [];
 
 /**
  * True on a Vercel preview and outside production builds. Fails closed: a
