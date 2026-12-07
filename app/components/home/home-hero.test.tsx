@@ -48,7 +48,7 @@ describe('HomeHero', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Growth is a system\. ?We build it\./,
+        name: /Growth is a system\. ?We build it with you\./,
       }),
     ).toBeInTheDocument();
     expect(
